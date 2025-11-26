@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+</head>
+<body>
+  <h2>Generate Extension Icons</h2>
+  <p>Right-click each canvas below and "Save image as..." to save as PNG:</p>
+  
+  <div>
+    <h3>16x16</h3>
+    <canvas id="icon16" width="16" height="16"></canvas>
+  </div>
+  
+  <div>
+    <h3>48x48</h3>
+    <canvas id="icon48" width="48" height="48"></canvas>
+  </div>
+  
+  <div>
+    <h3>128x128</h3>
+    <canvas id="icon128" width="128" height="128"></canvas>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Draw background
+      ctx.fillStyle = '#4A90E2';
+      ctx.fillRect(0, 0, size, size);
+      
+      // Draw camera icon
+      ctx.fillStyle = '#FFFFFF';
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const bodyWidth = size * 0.6;
+      const bodyHeight = size * 0.5;
+      
+      // Camera body
+      ctx.fillRect(centerX - bodyWidth/2, centerY - bodyHeight/2, bodyWidth, bodyHeight);
+      
+      // Camera lens
+      ctx.fillStyle = '#4A90E2';
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, size * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Viewfinder
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(centerX - size * 0.1, centerY - bodyHeight/2 - size * 0.15, size * 0.2, size * 0.1);
+    }
+    
+    drawIcon(document.getElementById('icon16'), 16);
+    drawIcon(document.getElementById('icon48'), 48);
+    drawIcon(document.getElementById('icon128'), 128);
+  </script>
+</body>
+</html>
+
